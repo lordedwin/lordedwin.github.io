@@ -355,10 +355,10 @@ vmLoginForm.addEventListener("submit", (e) => {
     vmLoginScreen.classList.add("hidden");
     osDesktop.classList.remove("hidden");
     vmLoginBtn.disabled = false;
-    vmLoginBtnText.textContent = "🔓 Iniciar sesión en la Estación Virtual";
+    vmLoginBtnText.textContent = "🔓 Iniciar sesión en mi CV Virtual";
     vmBootStatus.classList.add("hidden");
     bootFill.style.width = "0%";
-    showToast("Sesión iniciada en EdwinOS Workstation");
+    showToast("Sesión iniciada en el CV Virtual de Edwin Rojas");
     attachSpotlights();
   }, 520);
 });
@@ -623,7 +623,7 @@ function renderServices() {
   const usd = estimatedHours * 15;
   const subj = encodeURIComponent(`Consulta freelance: ${cur.title}`);
   const body = encodeURIComponent(
-    `Hola Edwin,\n\nVi tu estación virtual y me interesa: ${cur.title} (~${estimatedHours} h / USD $${usd}).\n\nResumen breve:\n- \n\nQuedo atento.`
+    `Hola Edwin,\n\nVi tu CV Virtual y me interesa: ${cur.title} (~${estimatedHours} h / USD $${usd}).\n\nResumen breve:\n- \n\nQuedo atento.`
   );
 
   serviceDetail.innerHTML = `
@@ -688,7 +688,7 @@ function renderServices() {
     hrsLbl.textContent = `${estimatedHours} horas`;
     estTot.textContent = `USD $${valUsd}`;
     const updBody = encodeURIComponent(
-      `Hola Edwin,\n\nVi tu estación virtual y me interesa: ${cur.title} (~${estimatedHours} h / USD $${valUsd}).\n\nResumen breve:\n- \n\nQuedo atento.`
+      `Hola Edwin,\n\nVi tu CV Virtual y me interesa: ${cur.title} (~${estimatedHours} h / USD $${valUsd}).\n\nResumen breve:\n- \n\nQuedo atento.`
     );
     mailBtn.href = `mailto:lordedwin10@hotmail.com?subject=${subj}&body=${updBody}`;
   });

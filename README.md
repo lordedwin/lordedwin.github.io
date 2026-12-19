@@ -1,6 +1,6 @@
-# Portafolio Profesional — Edwin Andrés Rojas Gómez
+# CV Virtual Interactivo — Edwin Andrés Rojas Gómez
 
-Sitio web estático e interactivo publicado con **GitHub Pages** (`https://lordedwin.github.io`).
+CV Virtual interactivo estilo estación de trabajo (`EdwinOS`) publicado con **GitHub Pages** (`https://lordedwin.github.io`).
 
 ## Secciones incluidas
 - **Perfil operativo y disponibilidad:** Ingeniero de Sistemas, Customer Support Engineer y Analista de Plataforma (`UTC-5`, 10–15 h/semana).
