@@ -1,294 +1,470 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edwin Andrés Rojas Gómez | Ingeniero de Sistemas · Soporte TI &amp; Plataformas</title>
-  <meta name="description" content="Portafolio profesional de Edwin Andrés Rojas Gómez, Ingeniero de Sistemas con +8 años en soporte técnico TI, aplicaciones en producción, ITSM (Jira, ServiceNow, GLPI, Aranda) y plataformas Linux/Windows." />
-  <meta property="og:title" content="Edwin Andrés Rojas Gómez · Ingeniero de Soporte TI &amp; Plataformas" />
-  <meta property="og:description" content="+8 años en soporte técnico remoto, aplicaciones en producción, Linux (RHEL/CentOS), Windows, Active Directory, Microsoft 365 e ITSM." />
+  <title>EdwinOS · Edwin Andrés Rojas Gómez | Ingeniero de Sistemas &amp; Soporte TI</title>
+  <meta name="description" content="Estación de trabajo virtual interactiva de Edwin Andrés Rojas Gómez, Ingeniero de Sistemas con +8 años en soporte técnico TI, aplicaciones en producción, ITSM y plataformas Linux/Windows." />
+  <meta property="og:title" content="EdwinOS · Portafolio Interactivo de Edwin Rojas" />
+  <meta property="og:description" content="Inicia sesión en la estación virtual para explorar trayectoria interactiva, consola SysOps, monitor de habilidades y centro de servicios TI." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="navbar" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Inicio Edwin Rojas">
-        <span class="brand-badge">ER</span>
-        <span class="brand-text">
-          <strong>Edwin Rojas</strong>
-          <small>Ingeniero de Sistemas</small>
-        </span>
-      </a>
+  <!-- Animated Network Topology Background -->
+  <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#experiencia">Experiencia</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+  <!-- =========================================================
+       SCREEN 1: VIRTUAL MACHINE LOGIN SCREEN (1-CLICK ACCESS)
+  ========================================================== -->
+  <section id="vmLoginScreen" class="vm-login-screen" aria-label="Pantalla de inicio de sesión de la máquina virtual">
+    <div class="monitor-chassis">
+      <div class="monitor-bezel">
+        <div class="monitor-camera" aria-hidden="true">
+          <span class="camera-lens"></span>
+        </div>
 
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
+        <div class="vm-frame">
+      <!-- VM Hypervisor Top Bar -->
+      <div class="vm-hypervisor-bar">
+        <div class="vm-host-info">
+          <span class="vm-led" aria-hidden="true"></span>
+          <span>VM-EDWIN-SYSOPS-01</span>
+          <span class="vm-sep">·</span>
+          <span class="vm-muted">RHEL / Windows Hybrid Lab</span>
+        </div>
+        <div class="vm-host-meta">
+          <span class="vm-pill">192.168.10.26</span>
+          <span class="vm-pill" id="loginClock">BOG --:-- · UTC-5</span>
+          <button id="loginThemeToggle" class="mini-icon-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">☀️</button>
+        </div>
+      </div>
+
+      <!-- Login Body -->
+      <div class="vm-login-body">
+        <div class="login-card">
+          <div class="login-avatar-ring">
+            <div class="login-avatar">ER</div>
+            <span class="online-badge" title="Disponible freelance"></span>
+          </div>
+
+          <span class="vm-eyebrow">EDWINOS WORKSTATION v3.0</span>
+          <h1>Edwin Andrés Rojas Gómez</h1>
+          <p class="login-role">Ingeniero de Sistemas · Customer Support Engineer &amp; Plataformas</p>
+
+          <div class="login-badges">
+            <span>🛡️ +8 años TI</span>
+            <span>🎫 Jira · ServiceNow · GLPI · Aranda</span>
+            <span>🐧 Linux &amp; Windows</span>
+          </div>
+
+          <form id="vmLoginForm" class="login-form">
+            <div class="login-fields">
+              <div class="vm-field">
+                <label for="vmUser">Usuario de sesión</label>
+                <input id="vmUser" type="text" value="reclutador@invitado" readonly aria-label="Usuario de sesión" />
+              </div>
+              <div class="vm-field">
+                <label for="vmPass">Clave de acceso</label>
+                <input id="vmPass" type="password" value="edwin-sysops-2026" readonly aria-label="Clave prellenada" />
+              </div>
+            </div>
+
+            <button id="vmLoginBtn" type="submit" class="btn btn-primary btn-login">
+              <span id="vmLoginBtnText">🔓 Iniciar sesión en la Estación Virtual</span>
+            </button>
+          </form>
+
+          <!-- Boot / Auth progress bar (hidden until login clicked) -->
+          <div id="vmBootStatus" class="vm-boot-status hidden" aria-live="polite">
+            <div class="boot-line" id="bootText">Autenticando sesión de invitado...</div>
+            <div class="boot-bar"><div class="boot-fill" id="bootFill"></div></div>
+          </div>
+
+          <!-- Instant quick links for recruiters in a hurry -->
+          <div class="login-quick-links">
+            <a href="assets/CV_Edwin_Rojas_Web.pdf" target="_blank" rel="noopener" download="CV_Edwin_Andres_Rojas_Gomez.pdf">📄 Descargar CV PDF</a>
+            <span>·</span>
+            <a href="https://www.linkedin.com/in/edwin-andr%C3%A9s-rojas-gomez-97556b1a3/" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
+            <span>·</span>
+            <a href="mailto:lordedwin10@hotmail.com">✉️ Correo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-hypervisor-footer">
+        <span>Acceso libre de solo clic — sin registro requerido</span>
+        <span>Bogotá D.C., Colombia (UTC-5) · 10–15 h/sem freelance</span>
+      </div>
+        </div>
+
+        <div class="monitor-chin" aria-hidden="true">
+          <span class="chin-brand">EDWINOS · KVM CONSOLE</span>
+          <span class="chin-power"><i class="power-led"></i> PWR</span>
+        </div>
+      </div>
+
+      <div class="monitor-neck" aria-hidden="true"></div>
+      <div class="monitor-base" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: EDWINOS INTERACTIVE DESKTOP WORKSPACE
+  ========================================================== -->
+  <div id="osDesktop" class="os-desktop hidden" aria-label="Escritorio interactivo EdwinOS">
+    <!-- OS Top System Bar -->
+    <header class="os-topbar">
+      <div class="topbar-left">
+        <button id="lockVmBtn" class="os-chip-btn" type="button" title="Volver a pantalla de login VM">
+          <span>🖥️</span>
+          <strong>EdwinOS</strong>
         </button>
-        <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-primary btn-sm" download="CV_Edwin_Andres_Rojas_Gomez.pdf" target="_blank" rel="noopener">
-          Descargar CV
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span class="active-app-indicator" id="activeAppLabel">🗂️ Timeline_Viewer.app</span>
+      </div>
+
+      <div class="topbar-center">
+        <span class="status-pill-mini">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Disponible 10–15 h/sem · Noches UTC-5
+        </span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="os-clock" id="desktopClock">BOG --:-- · UTC-5</span>
+        <button id="themeToggle" class="mini-icon-btn" type="button" aria-label="Cambiar entre modo oscuro y claro" title="Cambiar tema">☀️</button>
+        <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-primary btn-xs" download="CV_Edwin_Andres_Rojas_Gomez.pdf" target="_blank" rel="noopener">
+          📄 CV PDF
         </a>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="availability-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Disponible freelance · 10–15 h/sem · UTC-5 (noches)
+    <!-- Main Desktop Grid: Gadgets Sidebar + Active App Window -->
+    <main class="desktop-stage">
+      <!-- LEFT COLUMN: SYSOPS GADGETS / WIDGETS -->
+      <aside class="gadgets-column" aria-label="Gadgets del sistema">
+        <!-- Gadget 1: Identity Card -->
+        <section class="gadget-card spotlight-card">
+          <div class="gadget-head">
+            <span>👤 Perfil Operativo</span>
+            <span class="g-badge ok">ONLINE</span>
           </div>
-
-          <h1>Edwin Andrés Rojas Gómez</h1>
-          <p class="hero-role">
-            Ingeniero de Sistemas · Customer Support Engineer &amp; Analista de Plataforma
-          </p>
-          <p class="hero-lead">
-            Más de <strong>8 años de trayectoria continua en TI</strong> resolviendo incidentes en aplicaciones financieras en producción, gestionando flujos ITSM (<strong>Jira, ServiceNow, GLPI, Aranda</strong>) y brindando soporte operativo en entornos <strong>Linux (RHEL, CentOS)</strong>, <strong>Windows</strong>, <strong>Active Directory</strong> y <strong>Microsoft 365</strong>.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#servicios" class="btn btn-primary">¿En qué te puedo ayudar?</a>
-            <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-outline" target="_blank" rel="noopener">
-              Ver / Descargar CV (PDF)
-            </a>
-            <a href="https://www.linkedin.com/in/edwin-andr%C3%A9s-rojas-gomez-97556b1a3/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-panel" aria-label="Resumen operativo">
-          <div class="panel-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="panel-title">perfil_operativo.yml</span>
-          </div>
-          <div class="panel-body">
-            <div class="spec-row">
-              <span class="spec-key">rol_actual</span>
-              <span class="spec-val">Customer Support Engineer · KinPOS</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">trayectoria</span>
-              <span class="spec-val">+8 años en Soporte TI y Plataformas</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">formación</span>
-              <span class="spec-val">Ingeniero de Sistemas (CUN · TP vigente)</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">itsm_stack</span>
-              <span class="spec-val">Jira · ServiceNow · GLPI · Aranda</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">plataformas</span>
-              <span class="spec-val">Linux RHEL/CentOS · Windows · AD · M365</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">idiomas</span>
-              <span class="spec-val">Español nativo · Inglés A2–B1 (lectura técnica)</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">ubicación</span>
-              <span class="spec-val">Bogotá D.C., Colombia (UTC-5 · Remoto)</span>
+          <div class="id-gadget-body">
+            <div class="id-avatar">ER</div>
+            <div>
+              <h2>Edwin Andrés Rojas Gómez</h2>
+              <p class="id-role">Customer Support Engineer · KinPOS</p>
+              <p class="id-sub">Ing. de Sistemas (CUN · TP vigente)</p>
             </div>
           </div>
-        </aside>
-      </div>
-
-      <div class="container metrics-strip">
-        <div class="metric-card">
-          <div class="metric-value">+8 años</div>
-          <div class="metric-label">Experiencia continua en TI</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">4 ITSM</div>
-          <div class="metric-label">Jira, ServiceNow, GLPI y Aranda</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">N1 / N2</div>
-          <div class="metric-label">Soporte remoto, logs y validación BD</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">10–15 h</div>
-          <div class="metric-label">Disponibilidad semanal (UTC-5 noches)</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCIA -->
-    <section class="section" id="experiencia">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Trayectoria Profesional</span>
-            <h2>Línea de Tiempo Interactiva</h2>
-            <p class="section-sub">
-              Filtra por especialidad o haz clic en cada cargo para explorar responsabilidades y tecnologías aplicadas.
-            </p>
+          <div class="id-quick-pills">
+            <span>🇨🇴 Bogotá · UTC-5</span>
+            <span>🗣️ ES Nativo · EN A2–B1</span>
+            <span>💵 Desde USD $15/h</span>
           </div>
-          <button id="toggleAllTimeline" class="btn btn-outline btn-sm" type="button">
-            Expandir todos
-          </button>
-        </div>
+        </section>
 
-        <div class="filter-bar" role="tablist" aria-label="Filtrar experiencia por área">
-          <button class="filter-chip active" type="button" data-exp-filter="all">Toda la trayectoria (6)</button>
-          <button class="filter-chip" type="button" data-exp-filter="apps">Aplicaciones &amp; Soporte N2</button>
-          <button class="filter-chip" type="button" data-exp-filter="infra">Plataformas &amp; Servidores</button>
-          <button class="filter-chip" type="button" data-exp-filter="helpdesk">Mesa de Servicios &amp; Sitio</button>
-        </div>
-
-        <div class="timeline" id="timelineContainer"></div>
-
-        <div class="edu-banner">
-          <div class="edu-block">
-            <span class="edu-tag">Formación Académica</span>
-            <h3>Ingeniero de Sistemas</h3>
-            <p>Corporación Unificada Nacional de Educación Superior (CUN) · Jul. 2018 – Dic. 2023</p>
-            <small>Bogotá D.C., Colombia · Tarjeta Profesional vigente</small>
+        <!-- Gadget 2: Telemetry Gauges -->
+        <section class="gadget-card spotlight-card">
+          <div class="gadget-head">
+            <span>📡 Telemetría TI</span>
+            <span class="g-badge">LIVE</span>
           </div>
-          <div class="edu-divider" aria-hidden="true"></div>
-          <div class="edu-block">
-            <span class="edu-tag">Idiomas</span>
-            <h3>Español Nativo · Inglés A2–B1</h3>
-            <p>Atención y documentación fluida en español.</p>
-            <small>Lectura técnica de documentación, manuales y análisis de logs en inglés.</small>
+          <div class="gauges-row">
+            <div class="gauge-item">
+              <svg viewBox="0 0 64 64" class="gauge-svg" aria-hidden="true">
+                <circle class="gauge-track" cx="32" cy="32" r="26"></circle>
+                <circle class="gauge-fill cyan" cx="32" cy="32" r="26" stroke-dasharray="163" stroke-dashoffset="26"></circle>
+              </svg>
+              <div class="gauge-val">+8a</div>
+              <div class="gauge-lbl">Experiencia</div>
+            </div>
+            <div class="gauge-item">
+              <svg viewBox="0 0 64 64" class="gauge-svg" aria-hidden="true">
+                <circle class="gauge-track" cx="32" cy="32" r="26"></circle>
+                <circle class="gauge-fill green" cx="32" cy="32" r="26" stroke-dasharray="163" stroke-dashoffset="32"></circle>
+              </svg>
+              <div class="gauge-val">4</div>
+              <div class="gauge-lbl">ITSM Reales</div>
+            </div>
+            <div class="gauge-item">
+              <svg viewBox="0 0 64 64" class="gauge-svg" aria-hidden="true">
+                <circle class="gauge-track" cx="32" cy="32" r="26"></circle>
+                <circle class="gauge-fill amber" cx="32" cy="32" r="26" stroke-dasharray="163" stroke-dashoffset="48"></circle>
+              </svg>
+              <div class="gauge-val">6</div>
+              <div class="gauge-lbl">Cargos TI</div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- HABILIDADES -->
-    <section class="section section-alt" id="habilidades">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Stack Calibrado con Transparencia</span>
-            <h2>Mapa Filtrable de Habilidades Reales</h2>
-            <p class="section-sub">
-              Cada competencia indica honestamente mi nivel real actual para garantizar expectativas claras en cada proyecto.
-            </p>
+          <!-- Animated live heartbeat line -->
+          <div class="sparkline-box">
+            <div class="sparkline-meta">
+              <span>Diagnóstico · Logs · BD · ITSM</span>
+              <span class="ok-txt">SLA OK</span>
+            </div>
+            <svg viewBox="0 0 240 34" class="sparkline-svg" preserveAspectRatio="none" aria-hidden="true">
+              <polyline
+                class="sparkline-path"
+                points="0,24 22,24 34,12 46,27 58,18 82,18 96,7 108,26 122,19 148,19 162,10 174,25 190,17 214,17 226,12 240,18"
+              />
+            </svg>
           </div>
-          <div class="search-box">
-            <input
-              id="skillSearch"
-              type="search"
-              placeholder="Buscar habilidad (ej. Jira, Linux, AD...)"
-              aria-label="Buscar habilidad técnica"
-            />
+        </section>
+
+        <!-- Gadget 3: Quick App Launcher / Shortcuts -->
+        <section class="gadget-card spotlight-card">
+          <div class="gadget-head">
+            <span>⚡ Accesos Rápidos</span>
+            <span class="g-badge">VM</span>
           </div>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrar habilidades por categoría">
-          <button class="filter-chip active" type="button" data-skill-filter="all">Todas</button>
-          <button class="filter-chip" type="button" data-skill-filter="soporte">Soporte &amp; Aplicaciones</button>
-          <button class="filter-chip" type="button" data-skill-filter="itsm">ITSM &amp; Documentación</button>
-          <button class="filter-chip" type="button" data-skill-filter="servidores">Servidores &amp; SO</button>
-          <button class="filter-chip" type="button" data-skill-filter="identidad">Identidad &amp; M365</button>
-        </div>
-
-        <div class="skills-grid" id="skillsContainer"></div>
-        <p id="skillsEmpty" class="empty-state hidden">No hay habilidades que coincidan con tu búsqueda.</p>
-      </div>
-    </section>
-
-    <!-- SIMULADOR DE SERVICIOS -->
-    <section class="section" id="servicios">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Modalidad Freelance &amp; Consultoría Puntual</span>
-            <h2>Selector Interactivo: ¿En qué te puedo ayudar?</h2>
-            <p class="section-sub">
-              Elige tu necesidad para ver el flujo de trabajo paso a paso, entregables concretos y alcance transparente.
-            </p>
+          <div class="shortcut-list">
+            <button type="button" class="shortcut-item" data-open-app="timeline">
+              <span>🗂️</span>
+              <div><strong>Recorrido Profesional</strong><small>6 cargos en ventanas interactivas</small></div>
+              <i>→</i>
+            </button>
+            <button type="button" class="shortcut-item" data-open-app="terminal">
+              <span>💻</span>
+              <div><strong>Consola SysOps Bash</strong><small>Ejecuta comandos en vivo</small></div>
+              <i>→</i>
+            </button>
+            <button type="button" class="shortcut-item" data-open-app="skills">
+              <span>📊</span>
+              <div><strong>Monitor de Habilidades</strong><small>Niveles reales calibrados</small></div>
+              <i>→</i>
+            </button>
+            <button type="button" class="shortcut-item" data-open-app="services">
+              <span>🛠️</span>
+              <div><strong>Centro de Servicios</strong><small>Simulador + estimador USD</small></div>
+              <i>→</i>
+            </button>
           </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT COLUMN: MULTI-WINDOW WORKSPACE -->
+      <section class="window-workspace" aria-label="Ventana de aplicación activa">
+        <!-- Window Tabs Switcher -->
+        <div class="window-tabs" role="tablist" aria-label="Ventanas abiertas">
+          <button class="win-tab active" role="tab" aria-selected="true" data-app="timeline">🗂️ Trayectoria</button>
+          <button class="win-tab" role="tab" aria-selected="false" data-app="terminal">💻 Consola</button>
+          <button class="win-tab" role="tab" aria-selected="false" data-app="skills">📊 Habilidades</button>
+          <button class="win-tab" role="tab" aria-selected="false" data-app="services">🛠️ Servicios</button>
+          <button class="win-tab" role="tab" aria-selected="false" data-app="contact">📬 Contacto</button>
         </div>
 
-        <div class="simulator-layout">
-          <div class="service-menu" id="serviceMenu" role="tablist" aria-label="Servicios freelance"></div>
-          <div class="service-detail" id="serviceDetail" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
+        <!-- WINDOW 1: TIMELINE VIEWER (SLIDING WINDOWS + AUTOPLAY) -->
+        <article class="os-window active" id="win-timeline" data-window="timeline">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="win-title">Timeline_Viewer.app — Evolución Profesional (2018 → 2026)</div>
+            <div class="win-controls">
+              <button id="autoplayBtn" class="win-mini-btn" type="button">▶ Auto-recorrido</button>
+            </div>
+          </div>
 
-    <!-- CONTACTO -->
-    <section class="section section-alt" id="contacto">
-      <div class="container">
-        <div class="contact-card">
-          <div class="contact-copy">
-            <span class="eyebrow">Hablemos de tu necesidad</span>
-            <h2>Contacto y Disponibilidad</h2>
-            <p>
-              Si necesitas apoyo técnico remoto, diagnóstico de incidencias, organización de tickets o mantenimiento operativo, escríbeme indicando brevemente el contexto de tu proyecto.
-            </p>
+          <div class="win-body">
+            <!-- Interactive Node Track -->
+            <div class="timeline-track" id="timelineTrack" role="tablist" aria-label="Etapas profesionales"></div>
 
-            <div class="contact-meta-grid">
-              <div class="contact-meta-item">
-                <span class="meta-label">Disponibilidad</span>
-                <strong>10–15 horas / semana</strong>
-                <small>Lunes a viernes (noches UTC-5) y proyectos puntuales</small>
+            <!-- Sliding Role Window Card -->
+            <div class="timeline-stage" id="timelineStage" aria-live="polite"></div>
+
+            <!-- Bottom Navigation Bar for Timeline Windows -->
+            <div class="timeline-nav-footer">
+              <button id="prevRoleBtn" class="btn btn-outline btn-sm" type="button">◀ Ventana anterior</button>
+              <div class="timeline-counter" id="timelineCounter">1 / 6</div>
+              <button id="nextRoleBtn" class="btn btn-primary btn-sm" type="button">Siguiente ventana ▶</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WINDOW 2: INTERACTIVE SYSOPS TERMINAL -->
+        <article class="os-window" id="win-terminal" data-window="terminal">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="win-title">edwin@sysops-bogota:~ — bash (Interactiva)</div>
+            <div class="win-controls">
+              <span class="g-badge ok">TTY1</span>
+            </div>
+          </div>
+
+          <div class="win-body terminal-win-body">
+            <div class="terminal-quickbar" aria-label="Comandos rápidos">
+              <button type="button" class="cmd-chip active" data-cmd="status">$ status</button>
+              <button type="button" class="cmd-chip" data-cmd="stack">$ stack</button>
+              <button type="button" class="cmd-chip" data-cmd="itsm">$ itsm</button>
+              <button type="button" class="cmd-chip" data-cmd="career">$ career</button>
+              <button type="button" class="cmd-chip" data-cmd="contact">$ contact</button>
+              <button type="button" class="cmd-chip" data-cmd="help">$ help</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">$ clear</button>
+            </div>
+
+            <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+
+            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+              <label for="terminalInput" class="terminal-prompt">edwin@sysops:~$</label>
+              <input
+                id="terminalInput"
+                type="text"
+                placeholder="prueba: status, stack, itsm, open timeline, open skills, open services..."
+                spellcheck="false"
+                aria-label="Comando de consola"
+              />
+            </form>
+          </div>
+        </article>
+
+        <!-- WINDOW 3: SKILLS RESOURCE MONITOR -->
+        <article class="os-window" id="win-skills" data-window="skills">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="win-title">Skill_Monitor.app — Matriz de Competencias Reales</div>
+            <div class="win-controls">
+              <span class="legend-mini"><i class="dot-op"></i> Operativo</span>
+              <span class="legend-mini"><i class="dot-ba"></i> Básico–Intermedio</span>
+            </div>
+          </div>
+
+          <div class="win-body">
+            <div class="skills-controls-bar">
+              <div class="filter-bar" role="tablist" aria-label="Categorías de habilidades">
+                <button class="filter-chip active" type="button" data-skill-filter="all">Todas (12)</button>
+                <button class="filter-chip" type="button" data-skill-filter="soporte">🔍 Soporte (4)</button>
+                <button class="filter-chip" type="button" data-skill-filter="itsm">🎫 ITSM (3)</button>
+                <button class="filter-chip" type="button" data-skill-filter="servidores">🐧 Servidores (3)</button>
+                <button class="filter-chip" type="button" data-skill-filter="identidad">🔐 AD &amp; M365 (2)</button>
               </div>
-              <div class="contact-meta-item">
-                <span class="meta-label">Tarifa referencial</span>
-                <strong>Desde USD $15 / hora</strong>
-                <small>También proyectos de precio fijo con alcance definido</small>
-              </div>
-              <div class="contact-meta-item">
-                <span class="meta-label">Idioma y modalidad</span>
-                <strong>100 % Remoto · Español</strong>
-                <small>Bogotá D.C., Colombia (UTC-5)</small>
-              </div>
+              <input
+                id="skillSearch"
+                class="compact-search"
+                type="search"
+                placeholder="🔎 Buscar (Jira, Linux, AD...)"
+                aria-label="Buscar habilidad"
+              />
+            </div>
+
+            <div class="skills-grid" id="skillsContainer"></div>
+            <p id="skillsEmpty" class="empty-state hidden">Sin coincidencias para esa búsqueda.</p>
+          </div>
+        </article>
+
+        <!-- WINDOW 4: SERVICE DESK & HOURS SIMULATOR -->
+        <article class="os-window" id="win-services" data-window="services">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="win-title">Service_Desk.app — Catálogo Freelance &amp; Estimador</div>
+            <div class="win-controls">
+              <span class="g-badge ok">USD $15/h</span>
             </div>
           </div>
 
-          <div class="contact-actions-box">
-            <div class="email-display">
-              <span class="meta-label">Correo directo</span>
-              <code id="emailText">lordedwin10@hotmail.com</code>
+          <div class="win-body">
+            <div class="service-pills" id="serviceMenu" role="tablist" aria-label="Servicios disponibles"></div>
+            <div class="service-detail-panel" id="serviceDetail" aria-live="polite"></div>
+          </div>
+        </article>
+
+        <!-- WINDOW 5: CONTACT HUB & CV DOWNLOAD -->
+        <article class="os-window" id="win-contact" data-window="contact">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             </div>
-            <div class="contact-buttons">
-              <a href="mailto:lordedwin10@hotmail.com?subject=Consulta%20de%20Soporte%20TI%20Freelance%20-%20Edwin%20Rojas" class="btn btn-primary btn-block">
-                Enviar correo
-              </a>
-              <button id="copyEmailBtn" type="button" class="btn btn-outline btn-block">
-                Copiar correo
-              </button>
-              <a href="https://www.linkedin.com/in/edwin-andr%C3%A9s-rojas-gomez-97556b1a3/" class="btn btn-outline btn-block" target="_blank" rel="noopener noreferrer">
-                Ver perfil en LinkedIn ↗
-              </a>
-              <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-ghost btn-block" download="CV_Edwin_Andres_Rojas_Gomez.pdf" target="_blank" rel="noopener">
-                Descargar CV (Versión Web PDF)
-              </a>
+            <div class="win-title">Contact_Hub.app — Canales Directos &amp; Hoja de Vida</div>
+            <div class="win-controls">
+              <span class="g-badge ok">UTC-5</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="currentYear"></span> Edwin Andrés Rojas Gómez · Ingeniero de Sistemas</p>
-      <p class="footer-note">Bogotá D.C., Colombia (UTC-5) · Portafolio profesional</p>
-    </div>
-  </footer>
+          <div class="win-body">
+            <div class="contact-hub-grid">
+              <div class="hub-card">
+                <div class="hub-icon">✉️</div>
+                <h3>Correo Directo</h3>
+                <code class="hub-code">lordedwin10@hotmail.com</code>
+                <div class="hub-actions">
+                  <a href="mailto:lordedwin10@hotmail.com?subject=Consulta%20Soporte%20TI%20-%20Edwin%20Rojas" class="btn btn-primary btn-sm">Enviar correo</a>
+                  <button id="copyEmailBtn" type="button" class="btn btn-outline btn-sm">Copiar</button>
+                </div>
+              </div>
+
+              <div class="hub-card">
+                <div class="hub-icon">📄</div>
+                <h3>Hoja de Vida (Versión Web)</h3>
+                <p class="hub-desc">PDF actualizado 2026 optimizado para ATS (sin número telefónico expuesto).</p>
+                <div class="hub-actions">
+                  <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-primary btn-sm" download="CV_Edwin_Andres_Rojas_Gomez.pdf" target="_blank" rel="noopener">Descargar PDF</a>
+                  <a href="assets/CV_Edwin_Rojas_Web.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Abrir</a>
+                </div>
+              </div>
+
+              <div class="hub-card">
+                <div class="hub-icon">🔗</div>
+                <h3>LinkedIn Profesional</h3>
+                <p class="hub-desc">Trayectoria completa, red profesional y mensajes directos.</p>
+                <div class="hub-actions">
+                  <a href="https://www.linkedin.com/in/edwin-andr%C3%A9s-rojas-gomez-97556b1a3/" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Abrir LinkedIn ↗</a>
+                </div>
+              </div>
+
+              <div class="hub-card">
+                <div class="hub-icon">🕒</div>
+                <h3>Horario y Modalidad</h3>
+                <ul class="hub-list">
+                  <li><strong>Disponibilidad:</strong> 10–15 h/sem (noches UTC-5)</li>
+                  <li><strong>Tarifa base:</strong> Desde USD $15 / hora</li>
+                  <li><strong>Idioma:</strong> Español (lectura técnica EN A2–B1)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- OS BOTTOM DOCK -->
+    <nav class="os-dock" aria-label="Dock de aplicaciones">
+      <button class="dock-item active" type="button" data-app="timeline">
+        <span class="dock-icon">🗂️</span>
+        <span class="dock-label">Trayectoria</span>
+      </button>
+      <button class="dock-item" type="button" data-app="terminal">
+        <span class="dock-icon">💻</span>
+        <span class="dock-label">Consola</span>
+      </button>
+      <button class="dock-item" type="button" data-app="skills">
+        <span class="dock-icon">📊</span>
+        <span class="dock-label">Habilidades</span>
+      </button>
+      <button class="dock-item" type="button" data-app="services">
+        <span class="dock-icon">🛠️</span>
+        <span class="dock-label">Servicios</span>
+      </button>
+      <button class="dock-item" type="button" data-app="contact">
+        <span class="dock-icon">📬</span>
+        <span class="dock-label">Contacto</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
